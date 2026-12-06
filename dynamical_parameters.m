@@ -23,7 +23,7 @@ function [d,theta]=dynamical_parameters(Field,quanti)
 %   [1] Faranda, D., Messori, G., and Vannitsem, S.(2019). Attractor dimension of time-averaged 
 %       climate observables: insights from a low-order ocean-atmosphere model, Tellus A, 71, 1554413.
 %   [2] Messori, G., Caballero, R., and Faranda, D. (2017). A dynamical systems approach to 
-%       studying midlatitude weather extremes, Geophysical Research Letters, 44, 3346¨C3354.
+%       studying midlatitude weather extremes, Geophysical Research Letters, 44, 3346~C3354.
 
 for i=1:size(Field,3)
     % Apply the logarithm to the distances
