@@ -73,11 +73,9 @@ A difference is flagged `h = 1` when its bootstrap p-value is below `alpha = 1 -
 
 ## Data
 
-The DSID series are computed from the daily NOAA Optimum Interpolation Sea Surface Temperature (OISST v2.1) analysis (Reynolds et al., 2007; Banzon et al., 2016), available from NOAA NCEI:
+The DSID series are computed from the daily NOAA Optimum Interpolation Sea Surface Temperature (OISST v2.1) analysis (Reynolds et al., 2007; Banzon et al., 2016), publicly available from NOAA NCEI through the persistent DOI:
 
-<https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01606>
-
-Data DOI: [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57).
+[10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57)
 
 
 ## License
