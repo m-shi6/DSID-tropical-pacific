@@ -54,9 +54,9 @@ function [mean_sig, var_sig, blockLenUsed, stats] = mbb_h0_diff_ci(x, n1, blockL
 %       pVar, sigVar, blockLenMean, blockLenVar
 %
 %   References:
-%       Kunsch, H. R. (1989). The jackknife and the bootstrap for general
+%       [1]Kunsch, H. R. (1989). The jackknife and the bootstrap for general
 %           stationary observations. Annals of Statistics, 17(3), 1217-1241.
-%       Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for
+%       [2]Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for
 %           the bootstrap with dependent data. Biometrika, 82, 561-574.
 
 x = x(:);
