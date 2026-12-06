@@ -5,7 +5,7 @@ function l_opt = bstar_hhj(x, iter)
 %   default: initial estimate plus one refinement)
 %
 %   Reference: 
-%   [1]Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for the bootstrap 
+%   [1] Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for the bootstrap 
 %      with dependent data. Biometrika, 82, 561-574.
 
     if nargin < 2
