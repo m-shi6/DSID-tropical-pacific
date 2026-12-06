@@ -90,5 +90,5 @@ The code is released under the [MIT License](LICENSE).
 - Hall, P., Horowitz, J. L., and Jing, B. Y. (1995). On blocking rules for the bootstrap with dependent data. Biometrika, 82, 561–574.
 - Fu, C., and Wang, Q. (1992). The definition and detection of the abrupt climatic change, Chin. J. Atmos. Sci., 16, 482–493.
 - Xiao, D., and Li, J. (2007). Spatial and temporal characteristics of the decadal abrupt changes of global atmosphere-ocean system in the 1970s, J. Geophys. Res., 112, D24S22.
-- Banzon, V., Smith, T. M., Chin, T. M., Liu, C., and Hankins, W. (2016). A long-term record of blended satellite and in situ sea-surface temperature for climate monitoring, modeling and environmental studies. *Earth System Science Data*, 8, 165–176. https://doi.org/10.5194/essd-8-165-2016
-- Reynolds, R. W., Smith, T. M., Liu, C., Chelton, D. B., Casey, K. S., and Schlax, M. G. (2007). Daily high-resolution-blended analyses for sea surface temperature. *Journal of Climate*, 20, 5473–5496. https://doi.org/10.1175/2007JCLI1824.1
+- Banzon, V., Smith, T. M., Chin, T. M., Liu, C., and Hankins, W. (2016). A long-term record of blended satellite and in situ sea-surface temperature for climate monitoring, modeling and environmental studies. *Earth System Science Data*, 8, 165–176. 
+- Reynolds, R. W., Smith, T. M., Liu, C., Chelton, D. B., Casey, K. S., and Schlax, M. G. (2007). Daily high-resolution-blended analyses for sea surface temperature. *Journal of Climate*, 20, 5473–5496. 
