@@ -5,8 +5,7 @@ function l_opt = bstar_hhj(x, iter)
 %   default: initial estimate plus one refinement)
 %
 %   Reference: Hall, P., Horowitz, J. L., & Jing, B. Y. (1995).
-%   On blocking rules for the bootstrap with dependent data. Biometrika, 82, 561-574.
-%   The implementation follows the b.star function in the R boot package.
+%   On blocking rules for the bootstrap with dependent data. Biometrika, 82, 561-574.%   The implementation follows the b.star function in the R boot package.
 
     if nargin < 2
         iter = 1;          % one refinement iteration by default

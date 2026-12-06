@@ -1,35 +1,36 @@
-function [mean_sig, var_sig, blockLenUsed, stats] = mbb_diff_ci_h0(x, n1, blockLen, nBoot, ci, seed)
-%MBB_DIFF_CI_H0  Centred (null-distribution) moving-block-bootstrap tests of
-%             equal means and equal variances
-%             at a fixed breakpoint; significance judged against the level ci.
+function [mean_sig, var_sig, blockLenUsed, stats] = mbb_h0_diff_ci(x, n1, blockLen, nBoot, ci, seed)
+%MBB_H0_DIFF_CI  H0 moving-block-bootstrap tests of equal means and equal variances
+%             befor and after a fixed breakpoint of time series; significance judged 
+%             against the level ci.
 %
+%   Note:
 %   Under H0 the two segments are exchangeable. H0 pseudo-series are generated
 %   by the moving block bootstrap (Kunsch, 1989) after removing the segment
 %   difference, and the after - before statistic is recorded on each replicate.
 %   A two-sided bootstrap p-value is computed internally; the difference is
 %   flagged significant (h = 1) when this p-value is below alpha = 1 - ci
-%   (ci = 0.95 => alpha = 0.05; ci = 0.99 => alpha = 0.01). The p-value itself
-%   is kept in stats for diagnostics only; the output vectors carry the flag,
-%   the H0 acceptance-region bounds and the observed difference.
+%   (ci = 0.95 => alpha = 0.05; ci = 0.99 => alpha = 0.01).The output vectors 
+%   contain the significance flag, the acceptance-region bounds under the null 
+%   hypothesis (H0), and the observed differences of the original time series.
 %
 %   Mean test: H0 series centres each segment to its own mean (variance and
-%   dependence kept); statistic = after - before mean difference.
+%   dependence kept); statistic = mean_after - mean_before.
 %
 %   Variance test: H0 series standardises each segment to zero mean and unit
-%   variance; statistic = after - before variance difference (centred at 0
+%   variance; statistic = variance_after - variance_before (centred at 0
 %   under H0). To keep the observed difference on the same scale as the H0
 %   bootstrap distribution, the observed difference is divided by the pooled
 %   variance when forming the bootstrap p-value; the raw variance difference
 %   va - vb is still reported in var_sig for description.
 %
 %   Syntax:
-%       [mean_sig, var_sig, blockLenUsed, stats] = mbb_diff_ci(x, n1)
-%       [...] = mbb_diff_ci(x, n1, blockLen, nBoot, ci, seed)
+%       [mean_sig, var_sig, blockLenUsed, stats] = mbb_h0_diff_ci(x, n1)
+%       [...] = mbb_h0_diff_ci(x, n1, blockLen, nBoot, ci, seed)
 %
 %   Inputs:
 %       x        - n-by-1 full observed series, ordered in time
 %       n1       - number of before observations; breakpoint between n1 and n1+1
-%       blockLen - optional fixed block length; empty = HHJ (1995) on the H0 series
+%       blockLen - optional fixed block length; empty = HHJ  method(1995) 
 %       nBoot    - number of bootstrap replicates B (default 1000)
 %       ci       - test level (default 0.95); alpha = 1 - ci
 %       seed     - optional integer random seed for reproducibility
@@ -43,7 +44,7 @@ function [mean_sig, var_sig, blockLenUsed, stats] = mbb_diff_ci_h0(x, n1, blockL
 %         varLo/varHi  - H0 acceptance-region bounds for the variance difference
 %         obsMeanDiff  - observed after - before mean difference
 %         obsVarDiff   - observed after - before variance difference (descriptive)
-%       blockLenUsed - block length used for the mean test (HHJ on the mean H0 series)
+%       blockLenUsed - block length used for the mean test (HHJ method)
 %       stats        - struct (see below)
 %
 %   stats fields:
@@ -60,7 +61,8 @@ function [mean_sig, var_sig, blockLenUsed, stats] = mbb_diff_ci_h0(x, n1, blockL
 
 x = x(:);
 n = length(x);
-
+seed = [];
+blockLen = [];
 if nargin < 3 || isempty(blockLen), blockLen = []; end
 if nargin < 4 || isempty(nBoot),    nBoot    = 1000; end
 if nargin < 5 || isempty(ci),       ci       = 0.95;  end
@@ -101,7 +103,8 @@ blockLenMean = max(1, min(round(blockLenMean), n));
 blockLenUsed = blockLenMean;
 
 [dmH0, ~] = resample_h0(xH0m, n1, blockLenMean, nBoot);
-pMean = mean(abs(dmH0) >= abs(obsMeanDiff));
+rr = sum(abs(dmH0) >= abs(obsMeanDiff));
+pMean = (rr+1)/(nBoot+1);
 hMean = double(pMean < alpha);
 
 meanLo = local_prctile(dmH0, 100 * alpha / 2);
@@ -121,14 +124,15 @@ end
 blockLenVar = max(1, min(round(blockLenVar), n));
 
 [~, dvH0] = resample_h0(xH0v, n1, blockLenVar, nBoot);
-pVar = mean(abs(dvH0) >= abs(obsVarDiffNorm));
+rr2 = sum(mean(abs(dvH0) >= abs(obsVarDiffNorm)));
+pVar = (rr2+1)/(nBoot+1);
 hVar = double(pVar < alpha);
 
 varLo = local_prctile(dvH0, 100 * alpha / 2);
 varHi = local_prctile(dvH0, 100 * (1 - alpha / 2));
 
-mean_sig = [hMean, meanLo, meanHi, obsMeanDiff];
-var_sig  = [hVar,  varLo,  varHi,  obsVarDiff];
+mean_sig = [hMean, pMean, meanLo, meanHi, obsMeanDiff];
+var_sig  = [hVar, pVar, varLo,  varHi,  obsVarDiff];
 
 stats = struct( ...
     'nBefore',        n1, ...
@@ -151,7 +155,7 @@ stats = struct( ...
     'blockLenMean',   blockLenMean, ...
     'blockLenVar',    blockLenVar);
 
-end
+% end
 
 % ===================== local functions =====================
 
@@ -200,5 +204,6 @@ if loIdx == hiIdx
     q = v(loIdx);
 else
     q = v(loIdx) + (idx - loIdx) * (v(hiIdx) - v(loIdx));
+end
 end
 end
