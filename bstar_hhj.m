@@ -1,8 +1,8 @@
 function l_opt = bstar_hhj(x, iter)
 %BSTAR_HHJ Optimal block length for the moving block bootstrap (MBB) (Hall–Horowitz–Jing, 1995)
 %   l_opt = bstar_hhj(x) returns the optimal block length l_opt (rounded to an integer)
-%   l_opt = bstar_hhj(x, iter) specifies the number of iterations (iter = 1 by
-%   default: initial estimate plus one refinement)
+%   l_opt = bstar_hhj(x, iter) specifies the number of iterations (iter = 1 by default: 
+%           initial estimate plus one refinement)
 %
 %   Reference: 
 %   [1] Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for the bootstrap 
