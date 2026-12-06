@@ -4,8 +4,9 @@ function l_opt = bstar_hhj(x, iter)
 %   l_opt = bstar_hhj(x, iter) specifies the number of iterations (iter = 1 by
 %   default: initial estimate plus one refinement)
 %
-%   Reference: Hall, P., Horowitz, J. L., & Jing, B. Y. (1995).
-%   On blocking rules for the bootstrap with dependent data. Biometrika, 82, 561-574.%   The implementation follows the b.star function in the R boot package.
+%   Reference: 
+%   [1]Hall, P., Horowitz, J. L., & Jing, B. Y. (1995). On blocking rules for the bootstrap 
+%      with dependent data. Biometrika, 82, 561-574.
 
     if nargin < 2
         iter = 1;          % one refinement iteration by default
