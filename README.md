@@ -73,7 +73,7 @@ A difference is flagged `h = 1` when its bootstrap p-value is below `alpha = 1 -
 
 ## Data
 
-The DSID series are computed from the daily NOAA Optimum Interpolation Sea Surface Temperature (OISST v2.1) analysis (Reynolds et al., 2007; Banzon et al., 2016), publicly available from NOAA NCEI through the persistent DOI:
+The DSID series are computed from the daily NOAA Optimum Interpolation Sea Surface Temperature (OISST v2.1) analysis; the optimum-interpolation blending procedure is described in Reynolds et al. (2007) and Banzon et al. (2016). The dataset is publicly available from NOAA NCEI and is cited as Huang et al. (2020) through the persistent DOI:
 
 [10.25921/RE9P-PT57](https://doi.org/10.25921/RE9P-PT57)
 
@@ -90,5 +90,6 @@ The code is released under the [MIT License](LICENSE).
 - Hall, P., Horowitz, J. L., and Jing, B. Y. (1995). On blocking rules for the bootstrap with dependent data. Biometrika, 82, 561–574.
 - Fu, C., and Wang, Q. (1992). The definition and detection of the abrupt climatic change, Chin. J. Atmos. Sci., 16, 482–493.
 - Xiao, D., and Li, J. (2007). Spatial and temporal characteristics of the decadal abrupt changes of global atmosphere-ocean system in the 1970s, J. Geophys. Res., 112, D24S22.
-- Banzon, V., Smith, T. M., Chin, T. M., Liu, C., and Hankins, W. (2016). A long-term record of blended satellite and in situ sea-surface temperature for climate monitoring, modeling and environmental studies. *Earth System Science Data*, 8, 165–176. 
-- Reynolds, R. W., Smith, T. M., Liu, C., Chelton, D. B., Casey, K. S., and Schlax, M. G. (2007). Daily high-resolution-blended analyses for sea surface temperature. *Journal of Climate*, 20, 5473–5496. 
+- Banzon, V., Smith, T. M., Chin, T. M., Liu, C., and Hankins, W. (2016). A long-term record of blended satellite and in situ sea-surface temperature for climate monitoring, modeling and environmental studies. *Earth System Science Data*, 8, 165–176.
+- Reynolds, R. W., Smith, T. M., Liu, C., Chelton, D. B., Casey, K. S., and Schlax, M. G. (2007). Daily high-resolution-blended analyses for sea surface temperature. *Journal of Climate*, 20, 5473–5496.
+- Huang, B., Liu, C., Banzon, V. F., Freeman, E., Graham, G., Hankins, W., Smith, T. M., and Zhang, H.-M. (2020). NOAA 0.25-degree Daily Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. NOAA National Centers for Environmental Information. https://doi.org/10.25921/RE9P-PT57
